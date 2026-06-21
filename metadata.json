@@ -1,0 +1,8 @@
+{
+  "name": "Galaxy Luxe Casino",
+  "description": "คาสิโนออนไลน์ระดับพรีเมียมในธีมกาแล็กซีสุดหรู โทนดำ-ขาว-ทอง ตัวช่วยสลับโปรโมชั่นแบบสไลเดอร์ และการแสดงผลลื่นไหลสำหรับทุกอุปกรณ์",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

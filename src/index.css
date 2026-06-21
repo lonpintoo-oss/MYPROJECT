@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Kanit:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-sans: "Kanit", "Space Grotesk", sans-serif;
+  
+  --color-gold-50: #fff9e6;
+  --color-gold-100: #ffeed3;
+  --color-gold-200: #ffe1aa;
+  --color-gold-300: #ffd07d;
+  --color-gold-400: #ffbe53;
+  --color-gold-500: #e5a93b;
+  --color-gold-600: #c68a27;
+  --color-gold-700: #9e6819;
+  --color-gold-800: #754810;
+  --color-gold-900: #54310a;
+  
+  --color-galaxy-dark: #07070a;
+  --color-galaxy-deep: #0b0b11;
+  --color-galaxy-panel: #14141d;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-star-glow: star-glow 4s ease-in-out infinite alternate;
+  --animate-gold-shine: gold-shine 5s linear infinite;
+}
+
+@keyframes star-glow {
+  0% { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1.2); opacity: 0.9; }
+}
+
+@keyframes gold-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Custom utilities */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #ffe1aa 0%, #dfb259 40%, #ffd07d 60%, #9e6819 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+}
+
+.gold-border {
+  border-image: linear-gradient(135deg, #ffe1aa, #e5a93b, #754810) 1;
+}
+
+.galaxy-overlay {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, #ffd07d, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.5), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #dfb259, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Glassmorphism for panels */
+.glass-panel {
+  background: rgba(11, 11, 17, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 169, 59, 0.15);
+}
+
+/* Beautiful custom shooting stars animations */
+@keyframes shooting-star-fall {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-45deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(-100px) translateY(100px) rotate(-45deg) scale(1);
+  }
+  100% {
+    transform: translateX(-800px) translateY(800px) rotate(-45deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 155px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 4px rgba(229, 169, 59, 0.4));
+  transform: rotate(-45deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.animate-shooting-star {
+  animation: shooting-star-fall 4s cubic-bezier(0.1, 0.8, 0.1, 1) infinite;
+}
+
+.glass-panel-hover:hover {
+  border: 1px solid rgba(229, 169, 59, 0.4);
+  background: rgba(20, 20, 29, 0.85);
+  box-shadow: 0 0 20px rgba(229, 169, 59, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Beautiful custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c68a27;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e5a93b;
+}
